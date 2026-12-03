@@ -1,2 +1,40 @@
-# Knee-Rehabilitation
-An interactive dual-screen interface for a knee rehabilitation chair. Clinicians can monitor device status and adjust treatment, while patients follow live movement, confirm readiness, and stop when needed. Animated models and progress charts make each session clearer and more reassuring.
+# Rehab HMI v6 — English interactive demo
+
+## 演示顺序
+
+1. 打开 D03。四个检查项默认全空，必须逐一手动勾选。
+2. 全部勾选后，Start 0°–65° demonstration 按钮变绿。取消任意勾选会重新禁用。
+3. 点击开始，进入患者 P03，从 00:00、0° 向65°运动。
+4. 每累计运动5°自动停住，等待患者点击 I feel okay · Continue。65°处确认舒适后保持当前位置。
+5. 患者可以随时按 Stop now，医生可按 Emergency stop；两者都会锁定两端运动和计时。医生端 Restart treatment 从当前角度重启，保留计时、曲线与患者确认状态。Reset 开始新的示例，并清空检查与历史。
+6. 切换 D04 查看医生控制和实时曲线。Dual display 在下方显示另一套患者三维画面及操作，读取同一状态。
+
+## 时钟与曲线
+
+- 时钟约10倍速：现实1秒对应演示10秒。角度约5°/现实秒，因此每个5°运动段约1秒；等待患者的时间由实际点击决定。
+- 等待患者、普通暂停和保持位置时，时钟继续，历史曲线水平向右记录。强制停止后，时钟与记录冻结。
+- 浏览器切到后台时暂停推进，返回后不突然跳过多个运动段。
+- SESSION TREND / RMS MEAN 从零开始追加示例数据；角度变化时曲线变化，角度不变时保持水平。图上标为 SIMULATED。它由角度驱动生成，不是实测RMS，也不代表角度与真实肌电幅值的生理关系。
+- 患者曲线直接记录演示角度和相同的10倍速时间。两张曲线仅绘制已发生的记录，不预画未来数据。
+- 医生修改目标、暂停/恢复或页面跳转不会清空5°步长累计值，也不能跳过待完成的患者确认。
+- D04不可绕过D03开始治疗。P03在准备前只显示初始状态，按钮禁用。
+
+## 页面
+
+全英文、统一淡绿色。D01/D02/P01/P02/P04沿用之前的内容并统一配色；D03改为真正可操作的准备检查；D04与P03共享实时三维状态。
+患者文案允许触屏，新增继续与停止。P04仍为既有完成记录的示例画廊页，不把这段0–65°短演示冒充已完成45分钟治疗；当前过程记录显示在P03/D04。
+各页面顶部的D01–P04导航、Dual display和Reset属于演示工具栏，并非患者装置按钮。
+
+## GitHub Pages 部署
+
+把此文件夹的内容上传到仓库根目录（根目录直接包含index.html，并保留vendor文件夹）。
+Settings → Pages → Deploy from a branch → main → /(root) → Save。等待完成后复制Pages给出的链接。
+官方说明：https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site
+
+无需安装依赖或构建，无外部API和CDN请求。Three.js 0.180.0与MIT许可随包提供。
+本地需用静态服务器打开，例如在此文件夹运行 python -m http.server 8766，然后访问 http://localhost:8766。
+JavaScript模块不支持直接双击HTML文件。本演示需要WebGL；医患同步发生在同一个网页内，并非跨电脑联网同步。
+
+## 模型和数据边界
+
+三维模型按参考装置外形简化重建，不是原始CAD网格或精确四杆运动学。0–100°控制范围、速度、充放气动画仅用于界面演示。所有数据是示例，未连接硬件。机器人是既有设备参考，椅子适配与HMI为本项目设计内容。
